@@ -63,9 +63,7 @@ When the measurement id is valid, it adds the gtag.js snippet for that id. Do no
 
 Both ad slots are in normal document flow, below the game, and labeled "Advertisement". They are hidden until a slot id is set. CSS does not use fixed positioning, so an ad cannot cover the iframe.
 
-The contact address is `contactEmail` in the same file. The privacy, terms, and contact pages also contain that address for visitors without JavaScript. Keep them the same. `npm run check` fails if the mailto links drift.
-
-Before you send the site to AdSense, replace `hello@catpettingsim.com` with a mailbox you actually read.
+The public contact address is vee5208@gmail.com. It is `contactEmail` in the same file, and the privacy, terms, and contact pages repeat it for visitors without JavaScript. Keep them the same. `npm run check` fails if the mailto links drift.
 
 ## Deploy
 

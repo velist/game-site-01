@@ -22,7 +22,7 @@
  * JavaScript off. Keep the two in sync. `npm run check` fails if they differ.
  */
 const SITE_CONFIG = {
-  contactEmail: "hello@catpettingsim.com",
+  contactEmail: "vee5208@gmail.com",
   adsensePublisherId: "",
   adSlots: {
     belowStage: "",
