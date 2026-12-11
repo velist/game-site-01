@@ -1,3 +1,4 @@
+import { hasAdsenseScript } from "./ads.js";
 import { crossOriginFrameOk } from "./frame-state.js";
 import { isAdsensePublisherId, isAdSlotId, isGa4Id } from "./ids.js";
 import SITE_CONFIG from "./site-config.js";
@@ -42,7 +43,7 @@ function setupFullscreen() {
       const status = document.getElementById("frame-status");
       if (status) {
         status.textContent =
-          "Full screen is not available in this browser. Use the fullscreen control inside the game, or open petthecat.fun.";
+          "Full screen is not available in this browser. Use the fullscreen control inside the game, or open pet-the-cat.pages.dev.";
       }
     }
   });
@@ -71,7 +72,7 @@ function setupEmbed() {
     frame.hidden = true;
     if (status) {
       status.textContent =
-        "The embedded game did not load. Use the Play on petthecat.fun link.";
+        "The embedded game did not load. Use the Play on pet-the-cat.pages.dev link.";
     }
   };
 
@@ -117,11 +118,7 @@ function setupAds() {
 
   if (!units.length) return;
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
-  script.crossOrigin = "anonymous";
-  script.addEventListener("load", () => {
+  const pushSlots = () => {
     for (const _ins of units) {
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -129,7 +126,22 @@ function setupAds() {
         console.warn("AdSense slot was not filled.", error);
       }
     }
-  });
+  };
+
+  const sources = [...document.querySelectorAll("script[src]")].map(
+    (script) => script.getAttribute("src") || "",
+  );
+  // The head of every page already includes the AdSense loader. Do not add it again.
+  if (hasAdsenseScript(sources, client)) {
+    pushSlots();
+    return;
+  }
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
+  script.crossOrigin = "anonymous";
+  script.addEventListener("load", pushSlots);
   document.head.appendChild(script);
 }
 

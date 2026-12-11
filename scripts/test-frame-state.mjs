@@ -18,5 +18,5 @@ test("about:blank means the embed was blocked or has not loaded", () => {
 });
 
 test("a readable non-about url counts as loaded", () => {
-  assert.equal(crossOriginFrameOk(() => "https://petthecat.fun/"), true);
+  assert.equal(crossOriginFrameOk(() => "https://pet-the-cat.pages.dev/"), true);
 });
