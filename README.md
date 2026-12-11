@@ -1,6 +1,6 @@
 # Cat Petting Simulator
 
-Unofficial fan site for [Pet the Cat](https://petthecat.fun/), the free browser game by zubu. The home page embeds the live game and adds an original guide. The game, the cats, and the text on petthecat.fun belong to their creator.
+Unofficial fan site for [Pet the Cat](https://pet-the-cat.pages.dev/) by [zubu](https://x.com/zubububu) (@zubububu). The home page embeds the live game and adds an original guide. The game and its artwork belong to their creator.
 
 This site is not affiliated with the developer.
 
@@ -17,6 +17,7 @@ public/                 static site (Worker assets)
   css/styles.css
   js/site-config.js     AdSense, GA4, and the contact address
   js/main.js            fullscreen, embed fallback, ads, analytics
+  ads.txt               AdSense ads.txt
   robots.txt
   sitemap.xml
   favicon.svg
@@ -36,9 +37,9 @@ npm run check
 npx wrangler dev
 ```
 
-`npm run check` runs the unit tests and checks that every page has the SEO tags, the footer disclaimer, matching FAQ text, and empty ad ids.
+`npm run check` runs the unit tests and checks that every page has the SEO tags, the footer disclaimer, matching FAQ text, the AdSense publisher id, and empty ad-slot ids.
 
-Open the printed local URL. The game frame loads `https://petthecat.fun/` from your browser, so the preview machine needs network access for the embed itself.
+Open the printed local URL. The game frame loads `https://pet-the-cat.pages.dev/` from your browser, so the preview machine needs network access for the embed itself.
 
 ## AdSense and Google Analytics
 
@@ -46,22 +47,26 @@ Edit **one file**: [`public/js/site-config.js`](public/js/site-config.js).
 
 | Field | What to paste |
 | --- | --- |
-| `adsensePublisherId` | Publisher id, including the `ca-pub-` prefix |
-| `adSlots.belowStage` | Numeric slot id for the unit under the game |
-| `adSlots.midContent` | Numeric slot id for the unit under the guide |
-| `ga4MeasurementId` | GA4 measurement id, like `G-XXXXXXXXXX` |
+| `adsensePublisherId` | Set to `ca-pub-3274177369095804` |
+| `adSlots.belowStage` | Numeric slot id for the unit under the game, or `""` |
+| `adSlots.midContent` | Numeric slot id for the unit under the guide, or `""` |
+| `ga4MeasurementId` | GA4 measurement id, like `G-XXXXXXXXXX`, or `""` |
 
-Leave a value as `""` to keep that tag off. Empty values do not load Google's scripts, which keeps the page fast until you are ready.
-
-When the publisher id is valid, `public/js/main.js` adds:
+The publisher id is already set. Every HTML page also includes this tag in `<head>`, which is what the AdSense crawler reads:
 
 ```html
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ID" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3274177369095804" crossorigin="anonymous"></script>
 ```
 
-When the measurement id is valid, it adds the gtag.js snippet for that id. Do not paste either snippet into the HTML files.
+`public/js/main.js` does not add that script again. With the slot ids left empty, it also does not request individual ad units. Auto ads can be turned on from the AdSense dashboard. `public/ads.txt` is:
 
-Both ad slots are in normal document flow, below the game, and labeled "Advertisement". They are hidden until a slot id is set. CSS does not use fixed positioning, so an ad cannot cover the iframe.
+```
+google.com, pub-3274177369095804, DIRECT, f08c47fec0942fa0
+```
+
+When the measurement id is valid, `main.js` adds the gtag.js snippet for that id. Leave it empty to keep analytics off. Do not paste the Analytics snippet into the HTML files.
+
+Both ad slots are in normal document flow, below the game, and labeled "Advertisement". They stay hidden while the slot ids are empty. CSS does not use fixed positioning, so an ad cannot cover the iframe.
 
 The public contact address is vee5208@gmail.com. It is `contactEmail` in the same file, and the privacy, terms, and contact pages repeat it for visitors without JavaScript. Keep them the same. `npm run check` fails if the mailto links drift.
 
@@ -96,12 +101,13 @@ The `workers.dev` preview hostname is left alone so you can still open a deploym
 
 ## Embed check
 
-Checked `https://petthecat.fun/` on December 11, 2026:
+Checked `https://pet-the-cat.pages.dev/` on December 11, 2026:
 
+- The response was HTTP 200.
 - The response had no `X-Frame-Options` header.
-- The response had no `Content-Security-Policy` header.
-- The HTML had no CSP meta tag and no frame-busting script.
+- The response had no `Content-Security-Policy` header, and no `frame-ancestors` directive.
+- The HTML had no CSP meta tag and no frame-busting script (`window.top`, `parent.location`, or `top.location`).
 
-Browsers allow the embed unless a visitor's network or extension blocks it. The home page still shows a **Play on petthecat.fun** link, and replaces the frame with that link if the embed does not load.
+Browsers allow the embed unless a visitor's network or extension blocks it. The home page still shows a **Play on pet-the-cat.pages.dev** link, and replaces the frame with that link if the embed does not load.
 
-The creator's terms allow framing when the source is not hidden. The game stage names zubu and links to petthecat.fun. The footer states that this is an unofficial fan site and that the game belongs to its creator.
+The game stage credits Pet the Cat by zubu (@zubububu, https://x.com/zubububu) and links to pet-the-cat.pages.dev. The footer states that this is an unofficial fan site and that the game belongs to its creator.

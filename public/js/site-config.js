@@ -1,15 +1,17 @@
 /**
- * SITE CONFIG — edit this file to turn on ads, analytics, and the contact address.
- * Do not paste the AdSense or Analytics snippets into the HTML files.
+ * SITE CONFIG — publisher id, ad slots, analytics, and the contact address.
+ * The AdSense loader is already in every HTML head. Do not add a second copy.
+ * Do not paste the Analytics snippet into the HTML files.
  *
  * ADSENSE
- * 1. Set adsensePublisherId to your publisher id, including the ca-pub- prefix.
- * 2. Create two ad units and paste their numeric slot ids below.
- *    belowStage is the slot under the game. midContent is the slot under the guide.
- *    Both sit in normal page flow. They are never positioned over the iframe.
- * 3. Leave a slot as "" to keep that placement off.
- * When the publisher id is valid, the site loads:
- *   https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR_ID
+ * adsensePublisherId is set. The same client is also in a script tag in the
+ * head of every HTML page, which is what the AdSense crawler reads.
+ * main.js must not add that script a second time.
+ * Create ad units later and paste their numeric slot ids below.
+ * belowStage is the slot under the game. midContent is the slot under the guide.
+ * Both sit in normal page flow. They are never positioned over the iframe.
+ * Leave a slot as "" to keep that placement off. With no slot ids, Auto ads
+ * can still be turned on from the AdSense dashboard.
  *
  * GOOGLE ANALYTICS 4
  * Set ga4MeasurementId to the measurement id from GA4 (it looks like G-XXXXXXXXXX).
@@ -23,7 +25,7 @@
  */
 const SITE_CONFIG = {
   contactEmail: "vee5208@gmail.com",
-  adsensePublisherId: "",
+  adsensePublisherId: "ca-pub-3274177369095804",
   adSlots: {
     belowStage: "",
     midContent: "",

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "node --test scripts/test-redirect.mjs scripts/test-frame-state.mjs scripts/test-ids.mjs && node scripts/validate.mjs"
+    "check": "node --test scripts/test-redirect.mjs scripts/test-frame-state.mjs scripts/test-ids.mjs scripts/test-ads.mjs && node scripts/validate.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.54.0"

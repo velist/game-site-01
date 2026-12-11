@@ -53,8 +53,10 @@ for (const [file, canonical, indexable] of pages) {
 }
 
 const home = read("public/index.html");
-if (!home.includes('src="https://petthecat.fun/"')) fail("homepage iframe src is wrong");
-if (!home.includes("Play on petthecat.fun")) fail("homepage missing the official-game fallback link");
+if (!home.includes('src="https://pet-the-cat.pages.dev/"')) fail("homepage iframe src is wrong");
+if (!home.includes("Play on pet-the-cat.pages.dev")) fail("homepage missing the official-game fallback link");
+if (!home.includes("https://x.com/zubububu")) fail("homepage missing the X credit");
+if (home.includes("petthecat.fun")) fail("homepage still mentions petthecat.fun");
 if (!home.includes('"@type": "VideoGame"')) fail("homepage missing VideoGame JSON-LD");
 if (!home.includes('"@type": "FAQPage"')) fail("homepage missing FAQPage JSON-LD");
 
@@ -84,7 +86,7 @@ for (const block of jsonBlocks) {
   }
 }
 const graph = JSON.parse(jsonBlocks[0][1])["@graph"];
-if (!graph.some((node) => node["@type"] === "VideoGame" && node.url === "https://petthecat.fun/")) {
+if (!graph.some((node) => node["@type"] === "VideoGame" && node.url === "https://pet-the-cat.pages.dev/")) {
   fail("VideoGame JSON-LD should point at the official game");
 }
 const questions = faq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]);
@@ -104,9 +106,23 @@ if (/position:\s*fixed/i.test(css)) fail("CSS uses position:fixed, which could c
 if (!css.includes(".ad-slot")) fail("CSS missing ad slot rules");
 
 const config = read("public/js/site-config.js");
-for (const key of ["adsensePublisherId", "ga4MeasurementId"]) {
-  const value = config.match(new RegExp(`${key}:\\s*"([^"]*)"`))?.[1];
-  if (value !== "") fail(`${key} should ship empty, found ${value}`);
+const publisher = config.match(/adsensePublisherId:\s*"([^"]*)"/)?.[1];
+if (publisher !== "ca-pub-3274177369095804") fail(`adsensePublisherId should be set, found ${publisher}`);
+const ga = config.match(/ga4MeasurementId:\s*"([^"]*)"/)?.[1];
+if (ga !== "") fail(`ga4MeasurementId should ship empty, found ${ga}`);
+const adsenseTag =
+  '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3274177369095804" crossorigin="anonymous"></script>';
+for (const [file] of pages) {
+  const html = read(file);
+  if (!html.includes(adsenseTag)) fail(`${file} missing the static AdSense script`);
+  if (html.includes("petthecat.fun")) fail(`${file} still mentions petthecat.fun`);
+}
+const adsTxt = read("public/ads.txt").trim();
+if (adsTxt !== "google.com, pub-3274177369095804, DIRECT, f08c47fec0942fa0") {
+  fail("ads.txt does not match the required line");
+}
+if (read("README.md").includes("petthecat.fun") || read("src/headers.js").includes("petthecat.fun")) {
+  fail("petthecat.fun remains outside the HTML pages");
 }
 for (const key of ["belowStage", "midContent"]) {
   const value = config.match(new RegExp(`${key}:\\s*"([^"]*)"`))?.[1];

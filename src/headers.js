@@ -12,6 +12,6 @@ export function applySecurityHeaders(headers) {
   headers.set("content-security-policy", "frame-ancestors 'self'");
   headers.set(
     "permissions-policy",
-    'camera=(), microphone=(), geolocation=(), payment=(), fullscreen=(self "https://petthecat.fun"), autoplay=(self "https://petthecat.fun")',
+    'camera=(), microphone=(), geolocation=(), payment=(), fullscreen=(self "https://pet-the-cat.pages.dev"), autoplay=(self "https://pet-the-cat.pages.dev")',
   );
 }

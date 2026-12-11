@@ -35,6 +35,6 @@ test("security headers allow the game frame and future ad scripts", () => {
   const csp = headers.get("content-security-policy");
   assert.equal(csp, "frame-ancestors 'self'");
   assert.equal(csp.includes("script-src"), false);
-  assert.match(headers.get("permissions-policy"), /petthecat\.fun/);
+  assert.match(headers.get("permissions-policy"), /pet-the-cat\.pages\.dev/);
   assert.equal(headers.get("x-content-type-options"), "nosniff");
 });
