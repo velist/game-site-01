@@ -1,0 +1,529 @@
+:root {
+  --cream: #fff1e6;
+  --paper: #fffdfb;
+  --ink: #2a211c;
+  --ink-soft: #4a3d36;
+  --link: #6f2c1e;
+  --line: #eadfd4;
+  --cocoa: #3f2a24;
+  --cocoa-deep: #2b1c18;
+  --blush: #f3c7b8;
+  --frame: #e7c7a5;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+}
+
+a:visited {
+  color: var(--link);
+}
+
+.stage a,
+.stage a:visited,
+.site-footer a,
+.site-footer a:visited {
+  color: #fff6ee;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.stage :focus-visible {
+  outline-color: #ffe7c7;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:visited {
+  color: var(--ink);
+}
+
+.brand svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.brand h1,
+.brand-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.7rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.site-nav a:visited {
+  color: var(--ink-soft);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.stage {
+  background: linear-gradient(180deg, var(--cocoa-deep) 0%, var(--cocoa) 100%);
+  color: #fff6ee;
+  padding: 0.85rem 1rem 1.15rem;
+}
+
+.stage-inner {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+.stage-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.45rem;
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+}
+
+.stage-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+}
+
+.stage-source {
+  color: #ffe7c7;
+}
+
+.game-shell {
+  background: var(--cocoa-deep);
+  border: 3px solid var(--frame);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.game-frame {
+  display: block;
+  width: 100%;
+  height: min(62svh, 740px);
+  min-height: 320px;
+  border: 0;
+  background: #2b1c18;
+}
+
+.game-fallback {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: 16rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: var(--cocoa-deep);
+}
+
+.game-fallback[hidden] {
+  display: none;
+}
+
+.game-fallback p {
+  margin: 0;
+  max-width: 28rem;
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.button,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: #fff6ee;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.button,
+a.button:visited {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.button-ghost,
+a.button-ghost,
+a.button-ghost:visited {
+  background: transparent;
+  color: #fff6ee;
+  border-color: #ffe7c7;
+}
+
+.page-body {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.75rem 0 3rem;
+}
+
+.guide,
+.prose {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.25rem 2rem;
+  box-shadow: 0 10px 30px rgba(63, 42, 36, 0.05);
+}
+
+.guide h2,
+.prose h1,
+.prose h2 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.guide h2,
+.prose h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.7rem;
+}
+
+.guide h2:first-child,
+.prose h1 {
+  margin-top: 0;
+}
+
+.prose h1 {
+  margin-bottom: 0.4rem;
+  font-size: 2.1rem;
+}
+
+.guide h3,
+.prose h3 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.guide p,
+.prose p,
+.guide li,
+.prose li {
+  color: var(--ink);
+}
+
+.lede {
+  font-size: 1.15rem;
+}
+
+.crumb {
+  margin: 0 0 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.crumb a {
+  font-weight: 700;
+}
+
+.cat-list,
+.tip-list,
+.control-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-list {
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+}
+
+.control-grid {
+  grid-template-columns: 1fr;
+}
+
+.cat-list li,
+.tip-list li,
+.control-grid article,
+.faq-item {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.cat-list li span,
+.control-grid p,
+.faq-item p,
+.tip-list p {
+  display: block;
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.faq-item p {
+  margin-top: 0.45rem;
+}
+
+.guide a,
+.prose a {
+  text-underline-offset: 0.15em;
+}
+
+.guide a.button,
+.prose a.button,
+.guide a.button:visited,
+.prose a.button:visited,
+.stage a.button,
+.stage a.button:visited {
+  color: var(--ink);
+}
+
+.stage a.button-ghost,
+.stage a.button-ghost:visited {
+  color: #fff6ee;
+}
+
+.guide a[href^="http"],
+.prose a[href^="http"] {
+  overflow-wrap: anywhere;
+}
+
+/* Ad slots stay in normal flow, under the game, and take no space until configured. */
+.ad-slot {
+  position: static;
+  clear: both;
+  margin: 0 auto 1.25rem;
+  padding: 0.75rem;
+  max-width: 100%;
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 1rem;
+}
+
+.ad-slot[hidden] {
+  display: none !important;
+}
+
+.ad-label {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide .ad-slot {
+  margin-top: 1.5rem;
+}
+
+.site-footer {
+  background: var(--cocoa-deep);
+  color: #fff6ee;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.footer-inner {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.unofficial {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--cocoa);
+  border-radius: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.site-footer p {
+  margin: 0 0 0.8rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.site-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0.7rem;
+  text-underline-offset: 0.15em;
+}
+
+.fine-print {
+  color: #ffe7c7;
+  font-size: 0.95rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 800px) {
+  .game-frame {
+    height: min(72svh, 780px);
+    min-height: 480px;
+  }
+
+  .guide,
+  .prose {
+    padding: 2rem 2.25rem 2.5rem;
+  }
+
+  .control-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page-body {
+    padding-top: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .stage,
+  .ad-slot,
+  .site-nav,
+  .skip-link {
+    display: none;
+  }
+
+  body,
+  .guide,
+  .prose,
+  .site-footer {
+    background: #fff;
+    color: #000;
+  }
+}

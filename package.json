@@ -1,0 +1,17 @@
+{
+  "name": "catpettingsim",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial fan site for Pet the Cat, the browser cat petting game.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --test scripts/test-redirect.mjs scripts/test-frame-state.mjs scripts/test-ids.mjs && node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
